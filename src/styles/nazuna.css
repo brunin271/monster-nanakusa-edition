@@ -1,0 +1,267 @@
+.nz {
+  position: relative;
+  padding: clamp(110px, 14vw, 200px) 0 clamp(90px, 10vw, 150px);
+  overflow: clip;
+  background:
+    radial-gradient(60% 50% at 85% 20%, rgba(139, 92, 246, 0.22), transparent 70%),
+    radial-gradient(50% 40% at 10% 80%, rgba(125, 255, 196, 0.08), transparent 70%),
+    var(--night);
+}
+.nz__moon {
+  position: absolute;
+  right: -8vw;
+  top: 6%;
+  width: clamp(280px, 38vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 32%, rgba(255, 255, 255, 0.35), transparent 40%),
+    radial-gradient(22% 15% at 62% 38%, rgba(20, 90, 64, 0.32), transparent),
+    radial-gradient(14% 20% at 44% 62%, rgba(20, 90, 64, 0.26), transparent),
+    radial-gradient(10% 8% at 72% 70%, rgba(20, 90, 64, 0.3), transparent),
+    radial-gradient(5% 5% at 28% 46%, rgba(20, 90, 64, 0.28), transparent),
+    radial-gradient(circle, #9dffd2 0%, #4fe3a2 55%, #1f9e6c 100%);
+  box-shadow: 0 0 120px rgba(125, 255, 196, 0.45), 0 0 300px rgba(125, 255, 196, 0.2);
+  opacity: 0.5;
+  filter: blur(0.5px);
+  pointer-events: none;
+}
+.nz__inner {
+  position: relative;
+}
+.nz__head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(40px, 6vw, 80px);
+  max-width: 900px;
+}
+
+.nz__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+
+.nz__card {
+  --mx: 50%;
+  --my: 0%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 26px;
+  padding: 22px;
+  border-radius: 30px;
+  transform-style: preserve-3d;
+  transform: perspective(1200px);
+}
+.nz__card::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: inherit;
+  filter: none;
+  background: radial-gradient(400px circle at var(--mx) var(--my), rgba(157, 255, 60, 0.12), transparent 60%);
+}
+.nz__card.ticks::after {
+  right: -5px;
+  bottom: -5px;
+}
+.nz__portrait {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #120a22;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.nz__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nz__crt {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+}
+.nz__scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--green-hot);
+  box-shadow: 0 0 20px 4px rgba(157, 255, 60, 0.7);
+  visibility: hidden;
+}
+.nz__tag,
+.nz__lv {
+  position: absolute;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 900;
+}
+.nz__tag {
+  top: 10px;
+  left: 10px;
+  color: var(--black);
+  background: var(--green-hot);
+}
+.nz__lv {
+  right: 10px;
+  bottom: 10px;
+  color: var(--white);
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.nz__meta {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.nz__name {
+  font-size: clamp(28px, 2.8vw, 46px);
+}
+.nz__profile {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.nz__profile div {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 10px;
+  font-size: 14px;
+}
+.nz__profile dt {
+  font-family: var(--font-hud);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  padding-top: 3px;
+}
+.nz__profile dd {
+  margin: 0;
+  color: var(--white);
+}
+.nz__stats {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+.nz__bar {
+  display: grid;
+  grid-template-columns: 92px 1fr 40px;
+  align-items: center;
+  gap: 10px;
+}
+.nz__label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nz__bar b {
+  position: relative;
+  height: 9px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 8%, transparent 8% 10%);
+}
+.nz__bar b i {
+  position: absolute;
+  inset: 0;
+  width: calc(var(--v) * 100%);
+  transform-origin: 0 50%;
+  background: repeating-linear-gradient(90deg, var(--c) 0 8%, transparent 8% 10%);
+  filter: drop-shadow(0 0 6px var(--c));
+}
+.nz__num {
+  font-size: 14px;
+  font-weight: 900;
+  text-align: right;
+  color: var(--white);
+}
+
+.nz__right {
+  display: grid;
+  gap: clamp(30px, 4vw, 54px);
+}
+.nz__manifesto {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.3vw, 38px);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+.nz__manifesto em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
+  color: var(--green-hot);
+}
+.nz__manifesto strong {
+  color: var(--white);
+  text-shadow: 0 0 24px rgba(216, 204, 255, 0.5);
+}
+.nz__photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.nz__photo img {
+  width: 100%;
+  height: 124%;
+  margin-top: -12%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  filter: saturate(1.15) contrast(1.05);
+}
+.nz__photo figcaption {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+.nz__photo figcaption .hud {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--green-hot);
+}
+
+@media (max-width: 1100px) {
+  .nz__grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .nz__card {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 18px;
+  }
+  .nz__portrait {
+    aspect-ratio: 4 / 3;
+  }
+  .nz__portrait img {
+    object-position: 50% 30%;
+  }
+  .nz__bar {
+    grid-template-columns: 84px 1fr 36px;
+  }
+  .nz__photo {
+    aspect-ratio: 4 / 5;
+  }
+}

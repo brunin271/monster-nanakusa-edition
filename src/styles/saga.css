@@ -1,0 +1,956 @@
+/* ─────────────────────────────────────────────────────────────
+   SAGA — hero (Nazuna viva) → a lata sai da mão → os sabores
+   Tudo acontece dentro de um palco "sticky" de 100svh.
+   ───────────────────────────────────────────────────────────── */
+.saga {
+  --unit: 64svh;
+  position: relative;
+  height: calc(var(--units) * var(--unit) + 100svh);
+  background: var(--night);
+}
+.saga__anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.saga__pin {
+  --bg: #07050b;
+  --glow: rgba(0, 0, 0, 0);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  container-type: size;
+}
+
+/* ── fundo ──────────────────────────────────────────────── */
+.saga__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.saga__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 50% at 50% 50%, var(--glow), transparent 72%),
+    radial-gradient(90% 55% at 50% 115%, var(--glow), transparent 70%);
+}
+.saga__grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 60%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 70px 70px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%);
+  mask-image: linear-gradient(180deg, transparent, #000 45%);
+  animation: grid-run 3.2s linear infinite;
+}
+@keyframes grid-run {
+  to {
+    background-position: 0 70px, 0 0;
+  }
+}
+
+/* ── nome gigante atrás da lata ─────────────────────────── */
+.saga__words {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.saga__word {
+  grid-area: 1 / 1;
+  display: flex;
+  transform: translateY(-3cqh);
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 125%;
+  font-size: min(15cqw, calc(94cqw / (var(--len) * 0.88)), 30cqh);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.26);
+}
+.chm {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.05em 0;
+  margin: -0.05em 0;
+}
+.chm > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ── hero: a ilustração viva ────────────────────────────── */
+.hero {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+/* no desktop a ilustração fica um pouco à esquerda: sobra uma coluna livre
+   à direita, ao lado do "V", para o texto — sem cobrir a Nazuna */
+.hero__stage {
+  --sw: max(100cqw / 0.89, 177.78cqh);
+  position: absolute;
+  left: calc(50cqw - var(--sw) * 0.545);
+  top: calc(50cqh - var(--sw) * 0.28125);
+  width: var(--sw);
+  aspect-ratio: 16 / 9;
+  transform-origin: 0 0;
+  background: #0b0716;
+  will-change: transform;
+}
+
+/* camadas, de trás para a frente */
+.hero__gl,
+.hero__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hero__gl--bg,
+.hero__still--bg {
+  z-index: 0;
+}
+.hero__dim {
+  z-index: 1;
+}
+.hero__ringwrap {
+  z-index: 2;
+}
+.hero__name--back {
+  z-index: 3;
+}
+.hero__gl--fg,
+.hero__still--fg {
+  z-index: 4;
+}
+.hero__name--front {
+  z-index: 5;
+}
+.hero__poke {
+  z-index: 6;
+}
+.hero__saywrap {
+  z-index: 7;
+}
+.saga__burst {
+  z-index: 8;
+}
+
+/* sem WebGL: as duas camadas como imagens */
+.hero__still {
+  display: none;
+  object-fit: cover;
+}
+.hero.is-static .hero__still {
+  display: block;
+}
+.hero.is-static .hero__gl {
+  display: none;
+}
+.hero__still--bg {
+  filter: blur(7px) brightness(0.75) saturate(1.15);
+  transform: scale(1.04);
+}
+
+/* escurece só o fundo (atrás dela): topo, coluna do texto e chão */
+.hero__dim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 5, 11, 0.62), transparent 17%),
+    radial-gradient(36% 70% at 100% 32%, rgba(7, 5, 11, 0.86), rgba(7, 5, 11, 0.5) 55%, transparent 80%),
+    linear-gradient(0deg, rgba(7, 5, 11, 0.6), transparent 32%);
+}
+
+/* anel de texto girando em volta da lua, atrás dela */
+.hero__ringwrap {
+  position: absolute;
+  left: 56.5%;
+  top: 37%;
+  width: calc(var(--sw) * 0.47);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.hero__ring {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hero__ring text {
+  font-family: var(--font-hud);
+  font-size: 13px;
+  font-weight: 500;
+  fill: rgba(205, 255, 232, 0.5);
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: ring-spin 140s linear infinite;
+}
+@keyframes ring-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* o nome gigante: preenchido atrás dela, só o contorno na frente */
+.hero__name {
+  position: absolute;
+  left: 54%;
+  bottom: 4%;
+  translate: -50% 0;
+  display: flex;
+  white-space: nowrap;
+  font-size: calc(var(--sw) * 0.128);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  pointer-events: none;
+}
+.hero__name--back .hero__nch {
+  color: transparent;
+  background: linear-gradient(180deg, #f4fff9 0%, #c4ffe2 34%, rgba(125, 255, 196, 0.55) 72%, rgba(125, 255, 196, 0.06) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hero__name--back {
+  filter: drop-shadow(0 0 42px rgba(125, 255, 196, 0.3));
+}
+.hero__name--front .hero__nch {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(235, 255, 245, 0.4);
+}
+
+/* área de toque nela */
+.hero__poke {
+  position: absolute;
+  left: 41%;
+  top: 0;
+  width: 31%;
+  height: 60%;
+  border-radius: 40% 40% 30% 30%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* balão de fala */
+.hero__saywrap {
+  position: absolute;
+  left: 63%;
+  top: 9.5%;
+  pointer-events: none;
+}
+.hero__say {
+  width: max-content;
+  max-width: max(210px, calc(var(--sw) * 0.16));
+  padding: 10px 15px 12px;
+  border-radius: 18px 18px 18px 4px;
+  transform-origin: 0% 100%;
+  font-size: 14px;
+  line-height: 1.38;
+  color: var(--white);
+  visibility: hidden;
+}
+.hero__say-who {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+/* a lata desenhada estoura em energia quando a real sai da mão */
+.saga__burst {
+  position: absolute;
+  left: calc(0.2439 * 100%);
+  top: calc(0.4529 * 100%);
+  width: calc(var(--sw) * 0.36);
+  aspect-ratio: 1;
+  margin: calc(var(--sw) * -0.18) 0 0 calc(var(--sw) * -0.18);
+  border-radius: 50%;
+  pointer-events: none;
+  visibility: hidden;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 6%, rgba(157, 255, 60, 0.75) 14%, rgba(125, 255, 196, 0.25) 36%, transparent 62%);
+  mix-blend-mode: screen;
+}
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(7, 5, 11, 0.5), transparent 12%);
+}
+
+/* texto: coluna à direita, ao lado do "V" */
+.hero__copy {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  top: calc(var(--header-h) + 12cqh);
+  width: min(20cqw, 320px);
+  display: grid;
+  justify-items: end;
+  gap: 14px;
+  text-align: right;
+  pointer-events: auto;
+}
+.hero__eyebrow {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--moon);
+}
+.hero__title {
+  display: grid;
+  justify-items: end;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.55);
+}
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.08em;
+  margin: -0.06em -0.08em;
+}
+.hero__li {
+  display: inline-block;
+}
+.hero__line.display {
+  font-size: clamp(28px, 2.6cqw, 52px);
+  line-height: 0.9;
+}
+.hero__line--serif {
+  font-size: clamp(36px, 3.4cqw, 66px);
+  line-height: 0.95;
+  color: var(--green-hot);
+}
+.hero__sub {
+  max-width: 24em;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.hero__sub .jp {
+  margin-right: 0.35em;
+  color: var(--green-hot);
+}
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* indicador de rolagem: um fio com uma gota descendo */
+.hero__scroll {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  bottom: 4cqh;
+  pointer-events: auto;
+}
+.hero__scroll button {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero__scroll i {
+  position: relative;
+  width: 1px;
+  height: 56px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+}
+.hero__scroll i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 100%;
+  height: 40%;
+  background: var(--green-hot);
+  box-shadow: 0 0 8px var(--green-hot);
+  animation: scroll-drip 1.9s var(--ease-out) infinite;
+}
+@keyframes scroll-drip {
+  to {
+    top: 100%;
+  }
+}
+
+/* ── cena dos sabores ───────────────────────────────────── */
+.saga__card {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--header-h) + 3cqh);
+  left: var(--gutter);
+  width: clamp(84px, 7.4cqw, 128px);
+  aspect-ratio: 1;
+  border-radius: 22px;
+  pointer-events: none;
+  visibility: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.05),
+    0 0 34px var(--glow),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.saga__card-tag {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-family: var(--font-hud);
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--black);
+  background: var(--green-hot);
+  box-shadow: 0 0 16px rgba(157, 255, 60, 0.6);
+}
+.saga__card-hp {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -12px;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.saga__card-hp i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--pink), #ff9fca);
+  animation: hp-pulse 2s ease-in-out infinite;
+}
+
+.saga__bubble {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--header-h) + 3cqh);
+  left: calc(var(--gutter) + clamp(84px, 7.4cqw, 128px) + 18px);
+  width: min(330px, 30cqw);
+  padding: 14px 18px 16px;
+  border-radius: 6px 20px 20px 20px;
+  visibility: hidden;
+}
+.saga__bubble-who {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-hud);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.saga__quotes {
+  display: grid;
+}
+.saga__quote {
+  grid-area: 1 / 1;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--white);
+}
+
+.saga__can {
+  --can-size: min(56cqh, 600px);
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+.saga__float {
+  animation: floaty 5.5s ease-in-out infinite;
+}
+@keyframes floaty {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.saga__floor {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 190%;
+  height: 16%;
+  translate: -50% -40%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent), radial-gradient(closest-side, var(--glow), transparent);
+  filter: blur(4px);
+  visibility: hidden;
+}
+
+.saga__info {
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  bottom: 5cqh;
+  width: clamp(300px, 25cqw, 390px);
+  padding: 22px 22px 18px;
+  border-radius: 26px;
+  visibility: hidden;
+}
+.saga__segs {
+  display: none;
+}
+.saga__items {
+  display: grid;
+}
+.saga__item {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.saga__item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.saga__num {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--white);
+}
+.saga__num small {
+  font-size: 11px;
+  color: var(--dim);
+}
+.saga__name {
+  font-size: clamp(28px, 2.6cqw, 44px);
+  line-height: 0.95;
+  color: var(--white);
+  text-shadow: 0 0 30px var(--glow);
+}
+.saga__tag {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.saga__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.saga__notes li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.saga__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 2px 0 0;
+}
+.saga__stats div {
+  padding: 10px 10px 8px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.saga__stats dt {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.saga__stats dd {
+  margin: 3px 0 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--white);
+}
+.saga__stats small {
+  margin-left: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.saga__taste {
+  display: grid;
+  gap: 7px;
+}
+.saga__bar {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.saga__bar b {
+  position: relative;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.saga__bar b i {
+  position: absolute;
+  inset: 0;
+  width: calc(var(--v) * 100%);
+  border-radius: inherit;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, #fff), var(--c));
+  box-shadow: 0 0 10px var(--c);
+}
+.saga__more {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-family: var(--font-hud);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-hot);
+}
+.saga__more:hover svg {
+  transform: translateX(4px);
+}
+.saga__more svg {
+  transition: transform 0.4s var(--ease-apple);
+}
+
+.saga__nav {
+  position: absolute;
+  z-index: 4;
+  right: var(--gutter);
+  top: 0;
+  bottom: 0;
+  height: fit-content;
+  margin: auto 0;
+  visibility: hidden;
+}
+.saga__nav ol {
+  display: grid;
+  gap: 2px;
+}
+.saga__nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+  padding: 5px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dim);
+  transition: color 0.4s;
+}
+.saga__nav-item .hud {
+  font-size: 10px;
+  opacity: 0.7;
+}
+.saga__nav-item::after {
+  content: "";
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: width 0.5s var(--ease-apple), background 0.4s, box-shadow 0.4s;
+}
+.saga__nav-item:hover {
+  color: var(--white);
+}
+.saga__nav-item.is-active {
+  color: var(--white);
+}
+.saga__nav-item.is-active::after {
+  width: 40px;
+  background: var(--c);
+  box-shadow: 0 0 12px var(--c);
+}
+
+.saga__count {
+  position: absolute;
+  z-index: 4;
+  right: var(--gutter);
+  bottom: 4cqh;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  visibility: hidden;
+}
+.saga__count b {
+  font-size: clamp(40px, 4.4cqw, 72px);
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--white);
+}
+.saga__count span {
+  font-size: 14px;
+  color: var(--dim);
+}
+.saga__drag {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 3.4cqh;
+  translate: -50% 0;
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  color: var(--dim);
+  visibility: hidden;
+}
+
+/* ── celular ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .saga {
+    --unit: 56svh;
+  }
+
+  /* a sobra de altura acima do texto (≈ 236px) vira respiro: 40% em cima */
+  .hero__stage {
+    --sw: min(100cqw / 0.56, 64cqh * 1.7778);
+    left: calc(50cqw - var(--sw) * 0.44);
+    top: calc(var(--header-h) - 6px + max(0px, 100cqh - var(--dock) - 236px - var(--header-h) - var(--sw) * 0.5625) * 0.4);
+  }
+  /* topo e base da ilustração somem no escuro (as camadas, não o nome) */
+  .hero__gl,
+  .hero__still,
+  .hero__dim {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 74%, transparent 99%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 74%, transparent 99%);
+  }
+  .hero__dim {
+    background:
+      linear-gradient(180deg, rgba(7, 5, 11, 0.45), transparent 14%),
+      linear-gradient(0deg, rgba(7, 5, 11, 0.55), transparent 34%);
+  }
+  .hero__ring text {
+    font-size: 22px;
+  }
+  .hero__name {
+    left: 44%;
+    bottom: auto;
+    top: 79%;
+    font-size: 17cqw;
+  }
+  .hero__name--front .hero__nch {
+    -webkit-text-stroke-width: 1px;
+  }
+  .hero__saywrap {
+    left: auto;
+    right: 58%;
+    top: 4%;
+  }
+  .hero__say {
+    max-width: min(46cqw, 200px);
+    padding: 8px 12px 10px;
+    border-radius: 16px 16px 4px 16px;
+    transform-origin: 100% 100%;
+    font-size: 12.5px;
+  }
+  .hero__shade {
+    background: linear-gradient(0deg, var(--night) 0, rgba(7, 5, 11, 0.82) 22%, transparent 44%);
+  }
+
+  .hero__copy {
+    top: auto;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(var(--dock) + 16px);
+    width: auto;
+    justify-items: start;
+    gap: 10px;
+    text-align: left;
+  }
+  .hero__title {
+    justify-items: start;
+  }
+  .hero__line.display {
+    font-size: min(10.5cqw, 46px);
+  }
+  .hero__line--serif {
+    font-size: min(12.5cqw, 56px);
+  }
+  .hero__sub {
+    font-size: 13.5px;
+  }
+  .hero__cta {
+    justify-content: stretch;
+    width: 100%;
+  }
+  .hero__cta .btn {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+  }
+  .hero__scroll {
+    display: none;
+  }
+
+  /* sabores */
+  .saga__card {
+    top: calc(var(--header-h) + 10px);
+    left: 14px;
+    width: 58px;
+    border-radius: 15px;
+  }
+  .saga__card-tag {
+    font-size: 9px;
+    top: -7px;
+    left: -7px;
+    padding: 2px 6px;
+  }
+  .saga__card-hp {
+    bottom: -9px;
+    height: 4px;
+  }
+  .saga__bubble {
+    top: calc(var(--header-h) + 8px);
+    left: 86px;
+    right: 14px;
+    width: auto;
+    padding: 9px 13px 10px;
+    border-radius: 4px 16px 16px 16px;
+  }
+  .saga__bubble-who {
+    font-size: 9px;
+    margin-bottom: 3px;
+  }
+  .saga__quote {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .saga__can {
+    --can-size: min(37cqh, 330px);
+  }
+  .saga__word {
+    transform: translateY(-7cqh);
+    font-size: min(26cqw, calc(94cqw / (var(--len) * 0.86)));
+  }
+
+  .saga__info {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    bottom: calc(var(--dock) + 8px);
+    padding: 12px 14px 14px;
+    border-radius: 20px;
+  }
+  .saga__segs {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+    margin: -2px 0 10px;
+  }
+  .saga__seg {
+    height: 18px;
+    display: grid;
+    align-items: center;
+  }
+  .saga__seg i {
+    display: block;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.16);
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  .saga__seg.is-done i {
+    background: rgba(255, 255, 255, 0.5);
+  }
+  .saga__seg.is-active i {
+    background: var(--green-hot);
+    box-shadow: 0 0 10px var(--green-hot);
+  }
+  .saga__item {
+    gap: 8px;
+  }
+  .saga__name {
+    font-size: 26px;
+  }
+  .saga__tag {
+    font-size: 13.5px;
+  }
+  .saga__notes,
+  .saga__taste {
+    display: none;
+  }
+  .saga__stats dd {
+    font-size: 17px;
+  }
+  .saga__stats div {
+    padding: 7px 9px 6px;
+  }
+  .saga__more {
+    position: absolute;
+    top: 0;
+    right: 54px;
+    margin: 0;
+    font-size: 10px;
+  }
+  .saga__nav,
+  .saga__count,
+  .saga__drag {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 700px) {
+  .saga__stats {
+    display: none;
+  }
+  .saga__can {
+    --can-size: min(35cqh, 300px);
+  }
+}
+
+/* celulares baixos: ela encolhe um pouco para o texto caber embaixo */
+@media (max-width: 900px) and (max-height: 760px) {
+  .hero__stage {
+    --sw: min(100cqw / 0.56, 52cqh * 1.7778);
+  }
+  .hero__sub {
+    display: none;
+  }
+}

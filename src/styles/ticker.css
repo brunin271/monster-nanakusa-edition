@@ -1,0 +1,63 @@
+.tk {
+  position: relative;
+  z-index: 3;
+  height: clamp(190px, 22vw, 300px);
+  margin-top: -6vw;
+  margin-bottom: -4vw;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tk__row {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 50%;
+  overflow: hidden;
+  padding: clamp(10px, 1.1vw, 16px) 0;
+}
+.tk__row--a {
+  transform: translateY(-50%) rotate(-4deg);
+  background: var(--green-hot);
+  color: #071000;
+  box-shadow: 0 0 50px rgba(157, 255, 60, 0.35);
+  z-index: 2;
+}
+.tk__row--b {
+  transform: translateY(-50%) rotate(3.2deg);
+  background: linear-gradient(90deg, #1c0f33, #2a124d, #1c0f33);
+  color: var(--lilac);
+  border-block: 1px solid rgba(255, 255, 255, 0.12);
+}
+.tk__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.tk__group {
+  display: flex;
+  flex: none;
+}
+.tk__item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 26px);
+  padding-right: clamp(14px, 1.6vw, 26px);
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.2vw, 34px);
+  font-weight: 850;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.tk__claw {
+  display: block;
+  width: 0.8em;
+  aspect-ratio: 292 / 400;
+  background: currentColor;
+  -webkit-mask: url("/brand/claw.png") center / contain no-repeat;
+  mask: url("/brand/claw.png") center / contain no-repeat;
+}
+.tk__row--b .tk__claw {
+  background: var(--green-hot);
+}

@@ -1,0 +1,50 @@
+/** Teste de interações (dev): filtro, busca, adicionar ao pack, gaveta. node scripts/interact.mjs <saida> */
+import puppeteer from "puppeteer-core";
+import { mkdir } from "node:fs/promises";
+const [out] = process.argv.slice(2);
+await mkdir(out, { recursive: true });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const browser = await puppeteer.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
+const page = await browser.newPage();
+const logs = [];
+page.on("console", (m) => {
+  if (["error", "warning"].includes(m.type())) logs.push(`[${m.type()}] ${m.text()}`);
+});
+page.on("pageerror", (e) => logs.push(`[pageerror] ${e.message}`));
+await page.setViewport({ width: 1440, height: 900 });
+await page.goto("http://localhost:3000", { waitUntil: "networkidle2", timeout: 120000 });
+await page.waitForFunction(() => document.documentElement.dataset.intro === "done", { timeout: 60000 });
+await wait(1500);
+await page.evaluate(() => {
+  const y = document.querySelector("#catalogo").getBoundingClientRect().top + scrollY + 300;
+  if (window.lenis) window.lenis.scrollTo(y, { immediate: true, force: true });
+  else scrollTo(0, y);
+});
+await wait(1800);
+const chips = await page.$$(".ct__chip");
+await chips[2].click(); // Ultra
+await wait(350);
+await page.screenshot({ path: `${out}/filter-mid.png` });
+await wait(900);
+await page.screenshot({ path: `${out}/filter-ultra.png` });
+console.log("visible after Ultra:", await page.$$eval(".ct__item:not([hidden])", (e) => e.length));
+await page.type(".ct__search input", "manga");
+await wait(1200);
+console.log("visible after 'manga':", await page.$$eval(".ct__item:not([hidden])", (e) => e.map((x) => x.querySelector(".ct__name").textContent).join(", ")));
+await page.click(".ct__search button");
+await chips[0].click();
+await wait(1200);
+const adds = await page.$$(".ct__item:not([hidden]) .ct__add");
+await adds[1].click();
+await wait(300);
+await page.screenshot({ path: `${out}/fly.png` });
+await wait(1500);
+await adds[3].click();
+await wait(1800);
+console.log("pack count badge:", await page.$eval(".hd__pack b, [data-pack-count]", (e) => e.textContent).catch(() => "?"));
+await page.evaluate(() => [...document.querySelectorAll("button")].find((b) => /pack/i.test(b.getAttribute("aria-label") || "") && b.offsetParent)?.click());
+await wait(1200);
+await page.screenshot({ path: `${out}/drawer.png` });
+console.log("drawer items:", await page.$$eval(".pd__item", (e) => e.length));
+console.log(logs.slice(0, 20).join("\n") || "sem erros no console");
+await browser.close();

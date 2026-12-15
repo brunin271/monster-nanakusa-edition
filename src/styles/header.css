@@ -1,0 +1,247 @@
+.hd {
+  position: fixed;
+  z-index: 200;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 12px var(--gutter) 0;
+  pointer-events: none;
+}
+.hd__bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: calc(var(--header-h) - 16px);
+  padding: 0 8px 0 18px;
+  border-radius: 999px;
+  --blur: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)), rgba(10, 6, 20, 0.22);
+  transition: background 0.5s;
+}
+.hd.is-solid .hd__bar {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)), rgba(10, 6, 20, 0.55);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo__claw {
+  display: block;
+  width: 26px;
+  aspect-ratio: 292 / 400;
+  background: url("/brand/claw.png") center / contain no-repeat;
+  filter: drop-shadow(0 0 10px rgba(107, 212, 26, 0.5));
+}
+.logo__text {
+  display: grid;
+  gap: 3px;
+}
+.logo__word {
+  display: block;
+  width: 104px;
+  aspect-ratio: 593 / 112;
+  background: var(--white);
+  -webkit-mask: url("/brand/wordmark.png") center / contain no-repeat;
+  mask: url("/brand/wordmark.png") center / contain no-repeat;
+}
+.logo__ed {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.42em;
+  color: var(--green-hot);
+}
+
+.hd__nav {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto;
+}
+.hd__nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.3s, background 0.3s;
+}
+.hd__nav a .jp {
+  font-size: 11px;
+  color: var(--green-hot);
+  opacity: 0.8;
+}
+.hd__nav a:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.hd__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.hd__score {
+  display: grid;
+  justify-items: end;
+  line-height: 1.1;
+  padding-right: 6px;
+}
+.hd__score small {
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  color: var(--cyan);
+}
+.hd__score b {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.hd__pack {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 8px 0 16px;
+  border-radius: 999px;
+  font-family: var(--font-hud);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #071000;
+  background: linear-gradient(180deg, #b4ff62, var(--green));
+  box-shadow: 0 6px 22px rgba(107, 212, 26, 0.35);
+}
+.hd__count {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--green-hot);
+  background: #0b0f05;
+}
+.hd__menu {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .hd__score {
+    display: none;
+  }
+  .hd__nav a .jp {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hd {
+    padding: 8px 10px 0;
+  }
+  .hd__bar {
+    padding: 0 6px 0 14px;
+    gap: 10px;
+  }
+  .hd__nav {
+    display: none;
+  }
+  .hd__menu {
+    display: inline-grid;
+    width: 42px;
+    height: 42px;
+  }
+  .hd__pack {
+    height: 42px;
+    padding: 0 6px 0 12px;
+  }
+  .hd__pack-label {
+    display: none;
+  }
+  .hd__count {
+    min-width: 26px;
+    height: 26px;
+  }
+  .logo__word {
+    width: 88px;
+  }
+  .logo__claw {
+    width: 22px;
+  }
+}
+
+/* menu do celular — vidro em tela cheia */
+.mmenu {
+  position: fixed;
+  z-index: 190;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 40px;
+  padding: calc(var(--header-h) + 20px) 28px calc(var(--dock) + 30px);
+  background: radial-gradient(80% 60% at 80% 10%, rgba(139, 92, 246, 0.35), transparent 70%), rgba(7, 5, 11, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+.mmenu.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.mmenu__nav {
+  display: grid;
+  gap: 6px;
+}
+.mmenu__nav a {
+  display: block;
+  overflow: hidden;
+}
+.mmenu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 8.4vw, 46px);
+  font-weight: 850;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.mmenu__link small {
+  font-size: 11px;
+  color: var(--green-hot);
+}
+.mmenu__link .jp {
+  margin-left: auto;
+  font-size: 0.5em;
+  color: var(--dim);
+}
+.mmenu__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.mmenu__foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.mmenu__foot p {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--green-hot);
+}

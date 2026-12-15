@@ -1,0 +1,135 @@
+.ft {
+  position: relative;
+  overflow: clip;
+  padding: clamp(80px, 10vw, 150px) 0 calc(30px + var(--dock));
+  background:
+    radial-gradient(60% 40% at 50% 10%, rgba(107, 212, 26, 0.16), transparent 70%),
+    linear-gradient(180deg, var(--night), #040306);
+}
+.ft__cta {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.ft__claw {
+  display: block;
+  width: clamp(80px, 9vw, 130px);
+  aspect-ratio: 292 / 400;
+  background: url("/brand/claw.png") center / contain no-repeat;
+  filter: drop-shadow(0 0 30px rgba(157, 255, 60, 0.55));
+}
+.ft__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.ft__giant {
+  margin: clamp(60px, 8vw, 120px) 0 clamp(40px, 6vw, 80px);
+  font-size: clamp(26px, 6.6vw, 168px);
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
+  line-height: 0.9;
+}
+.ft__gc {
+  display: inline-block;
+}
+
+.ft__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 30px 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.ft__brand {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  max-width: 380px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.ft__col {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.ft__col h3,
+.ft__credits summary {
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.ft__col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.ft__col a svg {
+  flex: none;
+}
+.ft__col a:hover {
+  color: var(--green-hot);
+}
+.ft__credits {
+  grid-column: 1 / -1;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.ft__credits summary {
+  cursor: pointer;
+  list-style: none;
+}
+.ft__credits summary::-webkit-details-marker {
+  display: none;
+}
+.ft__credits summary::after {
+  content: " +";
+}
+.ft__credits[open] summary::after {
+  content: " −";
+}
+.ft__credits ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 8px 30px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.ft__credits a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.2);
+}
+.ft__legal {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.ft__legal .hud {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--green-hot);
+}
+
+@media (max-width: 900px) {
+  .ft__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ft__brand {
+    grid-column: 1 / -1;
+  }
+}

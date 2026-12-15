@@ -1,0 +1,70 @@
+/* ── carregamento: a garra acende; sai por um círculo aberto na lua ── */
+.ld {
+  --r: 0;
+  --cx: 50%;
+  --cy: 40%;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 45%, #120b20, var(--black));
+  /* o "furo" cresce a partir da lua */
+  -webkit-mask: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) * 1px), #000 calc(var(--r) * 1px + 1.5px));
+  mask: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) * 1px), #000 calc(var(--r) * 1px + 1.5px));
+}
+/* aro de luar na borda do círculo */
+.ld__ring {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: calc(var(--r) * 2px + 3px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  visibility: hidden;
+  opacity: 0;
+  border: 1.5px solid rgba(157, 255, 196, 0.9);
+  box-shadow:
+    0 0 24px rgba(125, 255, 196, 0.55),
+    inset 0 0 24px rgba(125, 255, 196, 0.35);
+}
+.ld__center {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.ld__claw {
+  position: relative;
+  width: clamp(84px, 9vw, 132px);
+  aspect-ratio: 292 / 400;
+  margin-bottom: 8px;
+}
+.ld__claw i {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url("/brand/claw.png") center / contain no-repeat;
+  mask: url("/brand/claw.png") center / contain no-repeat;
+}
+.ld__claw-ghost {
+  background: rgba(255, 255, 255, 0.07);
+}
+.ld__claw-fill {
+  background: linear-gradient(0deg, var(--green), var(--green-hot) 55%, #e2ffc4);
+  filter: drop-shadow(0 0 18px rgba(157, 255, 60, 0.65));
+  clip-path: inset(100% 0 0 0);
+}
+.ld__pct {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  margin-right: -0.5em;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.ld__line {
+  font-size: clamp(18px, 1.6vw, 24px);
+  color: var(--muted);
+}

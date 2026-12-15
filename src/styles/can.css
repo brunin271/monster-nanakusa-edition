@@ -1,0 +1,74 @@
+/* ─────────────────────────────────────────────────────────────
+   Latas reais — fotos de produto recortadas (public/images/cans).
+   A altura vem de --can-size; a largura segue a proporção da lata.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── de frente (listas: catálogo, novidades, pack) ──────── */
+.can2d {
+  position: relative;
+  height: var(--can-size, 420px);
+  aspect-ratio: 0.4;
+  flex: none;
+  isolation: isolate;
+}
+/* a foto preenche a caixa (altura em % não resolve dentro de grid automático) */
+.can2d__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45));
+}
+/* reflexo que corre pela lata no hover (recortado pela própria foto) */
+.can2d__shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.28) 48%, transparent 60%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+  mix-blend-mode: screen;
+  transition: background-position 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+*:hover > .can2d .can2d__shine,
+.can2d:hover .can2d__shine {
+  background-position: -60% 0;
+}
+
+/* ── girando em 3D (WebGL, a partir da foto) ────────────── */
+.canspin {
+  position: relative;
+  height: var(--can-size, 420px);
+  aspect-ratio: 0.5;
+  flex: none;
+}
+.canspin__gl,
+.canspin__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.canspin__poster {
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* sem WebGL, e no clone que voa até o pack, vale a foto */
+.canspin.is-static .canspin__poster,
+.fly-clone .canspin__poster {
+  opacity: 1;
+}
+.canspin.is-static .canspin__gl,
+.fly-clone .canspin__gl {
+  display: none;
+}
