@@ -10,7 +10,8 @@ import { isMobile, prefersReducedMotion } from "@/lib/motion";
 const assets = () => [
   "/brand/claw.png",
   "/images/hero/nazuna-bg.webp",
-  isMobile() ? "/images/hero/nazuna-fg-sm.webp" : "/images/hero/nazuna-fg.webp",
+  isMobile() ? "/images/hero/nazuna-body-sm.webp" : "/images/hero/nazuna-body.webp",
+  "/images/hero/nazuna-hand.webp",
   "/images/cans/zero-ultra.webp",
 ];
 const MIN_TIME = 1.3;

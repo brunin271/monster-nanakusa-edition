@@ -89,6 +89,8 @@ export function Saga() {
       /* ── a Nazuna viva (WebGL); sem WebGL, as camadas viram <img> ── */
       const live = NazunaLive.create(q<HTMLCanvasElement>(".hero__gl--bg")[0], q<HTMLCanvasElement>(".hero__gl--fg")[0]);
       const S = live?.state;
+      // só em desenvolvimento: acesso para os testes de captura quadro a quadro
+      if (process.env.NODE_ENV !== "production") (window as unknown as { __nazuna?: NazunaLive | null }).__nazuna = live;
       const goStatic = () => hero.classList.add("is-static");
       if (!live || !S) goStatic();
       else {
@@ -316,10 +318,11 @@ export function Saga() {
             .fromTo(S, { rim: 0 }, { rim: 1, duration: 1.2, ease: "power2.out" }, 0.45)
             .fromTo(S, { light: 0 }, { light: 1, duration: 1.8, ease: "power2.inOut" }, 0.95)
             .fromTo(S, { focus: 0 }, { focus: 1, duration: 1.9, ease: "power3.inOut" }, 1.05)
-            // acorda: abre os olhos, pisca duas vezes
-            .to(S, { blink: 0, duration: 0.24, ease: "power2.out" }, 2.0)
-            .to(S, { blink: 1, duration: 0.08, ease: "none" }, 2.55)
-            .to(S, { blink: 0, duration: 0.14, ease: "power1.out" }, 2.63);
+            // acorda: entreabre, segura, abre de vez e pisca (fecha rápido, abre devagar)
+            .to(S, { blink: 0.5, duration: 0.32, ease: "power2.out" }, 1.9)
+            .to(S, { blink: 0, duration: 0.38, ease: "power2.inOut" }, 2.45)
+            .to(S, { blink: 1, duration: 0.075, ease: "power2.in" }, 3.05)
+            .to(S, { blink: 0, duration: 0.18, ease: "power3.out" }, 3.16);
         } else {
           it.fromTo(".hero__still", { scale: 1.12, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 2.2, ease: "expo.out" }, 0);
         }
@@ -328,7 +331,9 @@ export function Saga() {
           .fromTo(".hero__li", { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.1, ease: "apple" }, 1.9)
           .fromTo(".hero__fade", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: "apple" }, 2.1)
           .add(() => {
-            if (window.scrollY < 40) say(SAY_FIRST, 4.2);
+            if (window.scrollY > 40) return;
+            live?.wink();
+            say(SAY_FIRST, 4.2);
           }, 3.6);
       };
       if (!reduce) {
@@ -384,7 +389,7 @@ export function Saga() {
           <div className="hero__stage" role="img" aria-label="Nazuna Nanakusa sob a lua verde, segurando uma lata de Monster Energy Ultra e fazendo um V">
             <canvas className="hero__gl hero__gl--bg" aria-hidden />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="hero__still hero__still--bg" src="/images/hero/nazuna-bg.webp" alt="" aria-hidden draggable={false} />
+            <img className="hero__still hero__still--bg" src="/images/hero/nazuna-bg.webp" alt="" aria-hidden draggable={false} loading="lazy" />
             <i className="hero__dim" aria-hidden />
 
             <div className="hero__ringwrap" aria-hidden>
@@ -406,7 +411,7 @@ export function Saga() {
 
             <canvas className="hero__gl hero__gl--fg" aria-hidden />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="hero__still hero__still--fg" src="/images/hero/nazuna-fg.webp" alt="" aria-hidden draggable={false} />
+            <img className="hero__still hero__still--fg" src="/images/hero/nazuna-fg.webp" alt="" aria-hidden draggable={false} loading="lazy" />
 
             <p className="hero__name hero__name--front display" aria-hidden>
               <Chars text="NAZUNA" className="hero__nch" />
